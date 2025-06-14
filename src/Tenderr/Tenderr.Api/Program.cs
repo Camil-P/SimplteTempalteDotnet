@@ -1,8 +1,13 @@
+// We need to reference the Domain layer to use Class1
+using Tenderr.Domain;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// No custom services needed for this simple test
 
 var app = builder.Build();
 
@@ -32,6 +37,14 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+// New simplified endpoint to test accessing Tenderr.Domain.Class1
+app.MapGet("/testdomain", () =>
+{
+    var domainClass = new Tenderr.Domain.Class1();
+    return domainClass.GetDomainClassMessage();
+})
+.WithName("GetDomainClassMessage");
 
 app.Run();
 
