@@ -1,0 +1,11 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  tenderrapi:
+    image: tenderrapi
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - 5248:5248
+      - 65005:65005
