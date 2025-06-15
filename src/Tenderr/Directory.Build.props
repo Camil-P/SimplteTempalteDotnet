@@ -8,9 +8,9 @@
     <LangVersion>latest</LangVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <AssemblyName>MyProject</AssemblyName>
-    <RootNamespace>MyProjectNamespace</RootNamespace>
-    <OutputType>Library</OutputType>
+    <!-- <AssemblyName>MyProject</AssemblyName> -->
+    <!-- <RootNamespace>MyProjectNamespace</RootNamespace>
+    <OutputType>Library</OutputType> -->
 
   </PropertyGroup>
 </Project>

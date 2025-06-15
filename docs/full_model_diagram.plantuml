@@ -1,0 +1,886 @@
+@startuml
+' Enumi
+enum OrganizationType {
+    INDIVIDUAL
+    COMPANY
+}
+enum PermissionOverwriteState {
+    ALLOW
+    DENY
+}
+enum PostType {
+    USER_GENERATED
+    SYSTEM_TENDER
+    SYSTEM_SERVICE
+}
+enum PostVisibility {
+    PUBLIC
+    CONTACTS_ONLY
+}
+enum ContactStatus {
+    PENDING
+    ACCEPTED
+    REJECTED
+    BLOCKED
+}
+enum TestimonialStatus {
+    NONE
+    PENDING
+    APPROVED
+    REJECTED
+}
+enum ReferenceStatus {
+    PENDING
+    APPROVED
+    REJECTED
+}
+enum PricingModel {
+    FIXED_PRICE
+    TIERED
+    FROM_PRICE
+    CONTACT_FOR_QUOTE
+}
+enum ListingStatus {
+    DRAFT
+    PUBLISHED
+    ARCHIVED
+}
+enum CatalogueStatus {
+    DRAFT
+    PUBLISHED
+}
+enum TenderVisibility {
+    PUBLIC
+    CONTACTS_ONLY
+    INVITE_ONLY
+}
+enum TenderStatus {
+    DRAFT
+    OPEN
+    CLOSED
+    AWARDED
+    CANCELLED
+}
+enum TenderItemType {
+    FOLDER
+    REQUIREMENT
+}
+enum ServiceOrderStatus {
+    PENDING_ACCEPTANCE
+    IN_PROGRESS
+    DELIVERED
+    COMPLETED
+    DISPUTED
+    CANCELLED
+}
+enum ServiceOrderUnitType {
+    FIXED_PRICE
+    PER_ITEM
+    PER_HOUR
+    PER_DAY
+    PER_SQ_METER
+}
+enum OpportunityStatus {
+    QUALIFICATION
+    PROPOSAL
+    NEGOTIATION
+    CLOSED_WON
+    CLOSED_LOST
+}
+enum QuoteStatus {
+    DRAFT
+    SENT
+    VIEWED
+    ACCEPTED
+    DECLINED
+    REVISED
+}
+enum AgreementType {
+    MSA
+    SOW
+    NDA
+    CONTRACT
+    OTHER
+}
+enum AgreementStatus {
+    DRAFT
+    SENT
+    VIEWED
+    ACCEPTED
+    REJECTED
+    REVISED
+}
+enum WorkspaceType {
+    PRIVATE
+    BILATERAL
+    MULTI_ORG
+}
+enum WorkspaceMemberRole {
+    MEMBER
+    OWNER
+}
+enum CollaborationSpaceRole {
+    SPACE_ADMIN
+    SPACE_MEMBER
+    SPACE_GUEST
+}
+enum WhiteboardObjectType {
+    SHAPE
+    STICKY_NOTE
+    TEXT
+    CONNECTOR
+    PEN_STROKE
+}
+enum RepositoryItemType {
+    FOLDER
+    FILE
+    NOTE
+}
+enum DisputeStatus {
+    OPEN
+    IN_DISCUSSION
+    RESOLVED
+    CLOSED
+}
+enum ChatMessageType {
+    TEXT
+    FILE
+    IMAGE
+}
+enum ChannelMemberRole {
+    MEMBER
+    ADMIN
+}
+enum CustomFieldType {
+    TEXT
+    DROPDOWN
+    LABELS
+    DATE
+    NUMBER
+    CURRENCY
+    RATING
+    USER
+}
+
+' Definicije klasa
+class Organization {
+    +Guid Id
+    +string Name
+    +OrganizationType Type
+    +string LogoUrl
+    +string BannerUrl
+    +string Tagline
+    +string Description
+    +string WebsiteUrl
+    +string Industry
+    +bool IsVerified
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class ServiceOrder {
+    +Guid Id <<Key>>
+    +Guid CollaborationSpaceId <<Required>>
+    +Guid BuyerOrgId <<Required>>
+    +Guid ProviderOrgId <<Required>>
+    +Guid SourceServiceId <<Required>>
+    +string Title <<Required, MaxLength(255)>>
+    +ServiceOrderStatus Status <<Required>> = ServiceOrderStatus.PENDING_ACCEPTANCE
+    +Decimal Price <<Required>>
+    +string Currency <<Required, MaxLength(3)>>
+    +ServiceOrderUnitType UnitType <<Required>>
+    +Decimal Quantity <<Required>> = 1
+    +string? Description
+    +DateTime? DueDate
+    +DateTime? CompletedAt
+    +DateTime CreatedAt = DateTime.UtcNow
+    +DateTime UpdatedAt = DateTime.UtcNow
+}
+class TaskColumn {
+  +Guid Id <<Key>>
+  +Guid TaskBoardId <<Required>>
+  +String Name <<Required, MaxLength(255)>>
+  +String? Color <<MaxLength(7)>>
+  +Int DisplayOrder <<Required>>
+}
+class Account {
+    +Guid Id
+    +Guid UserId
+    +Guid OrganizationId
+    +string JobTitle
+    +string PhoneNumber
+    +bool IsActive
+    +DateTime CreatedAt
+}
+class User {
+    +Guid Id
+    +string FirstName
+    +string LastName
+    +string Email
+    +string PasswordHash
+    +string AvatarImgUrl
+    +string AvatarVideoUrl
+    +DateTime LastLoginAt
+    +bool IsActive
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Location {
+    +Guid Id
+    +Guid OrganizationId
+    +string LocationName
+    +bool IsHeadquarters
+    +string AddressLine1
+    +string AddressLine2
+    +string City
+    +string StateProvinceRegion
+    +string PostalCode
+    +string Country
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Team {
+    +Guid Id
+    +Guid OrganizationId
+    +Guid? LocationId
+    +string Name
+    +string Description
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class TeamMembership {
+    +Guid AccountId
+    +Guid TeamId
+}
+class Role {
+    +Guid Id
+    +Guid OrganizationId
+    +string Name
+    +string Description
+    +bool IsDefault
+    +DateTime CreatedAt
+}
+class RolePermission {
+    +Guid RoleId
+    +string PermissionKey
+}
+class AccountRole {
+    +Guid AccountId
+    +Guid RoleId
+}
+class PermissionOverwrite {
+    +Guid Id
+    +Guid ContextId
+    +string ContextType
+    +Guid RoleId
+    +string PermissionKey
+    +PermissionOverwriteState State
+}
+class Post {
+    +Guid Id
+    +Guid OrganizationId
+    +Guid AuthorAccountId
+    +string Content
+    +PostType Type
+    +PostVisibility Visibility
+    +string MediaUrl
+    +DateTime CreatedAt
+}
+class Contact {
+    +Guid Id
+    +Guid RequesterOrgId
+    +Guid RecipientOrgId
+    +ContactStatus Status
+    +string Note
+    +DateTime RequestedAt
+    +DateTime AcceptedAt
+}
+class PortfolioItem {
+    +Guid Id
+    +Guid OrganizationId
+    +string Title
+    +string Description
+    +string CoverImageUrl
+    +Guid? ClientOrgId
+    +string ClientTestimonial
+    +TestimonialStatus TestimonialStatus
+    +bool IsVerifiedByTenderr
+    +DateTime CreatedAt
+}
+class Review {
+    +Guid Id
+    +Guid ReviewerOrgId
+    +Guid ProviderOrgId
+    +int Rating
+    +string Comment
+    +Guid ReviewableId
+    +string ReviewableType
+    +bool IsPublic
+    +DateTime CreatedAt
+}
+class Reference {
+    +Guid Id
+    +Guid RequesterOrgId
+    +Guid ProviderOrgId
+    +ReferenceStatus Status
+    +string TestimonialText
+    +bool IsDisplayed
+    +DateTime RequestedAt
+    +DateTime ApprovedAt
+}
+class Service {
+    +Guid Id
+    +Guid OrganizationId
+    +string Title
+    +string Description
+    +string CoverImageUrl
+    +string GalleryMedia
+    +PricingModel PricingModel
+    +string PricingDetails
+    +string Faqs
+    +ListingStatus Status
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Product {
+    +Guid Id
+    +Guid OrganizationId
+    +string Title
+    +string Description
+    +string Sku
+    +string CoverImageUrl
+    +string GalleryMedia
+    +string Specifications
+    +string DatasheetUrl
+    +string PriceDisplay
+    +string ExternalPurchaseUrl
+    +ListingStatus Status
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Catalogue {
+    +Guid Id
+    +Guid OrganizationId
+    +string Title
+    +string Description
+    +string CoverImageUrl
+    +string Slug
+    +CatalogueStatus Status
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class CatalogueItem {
+    +Guid CatalogueId
+    +Guid ItemableId
+    +string ItemableType
+    +int DisplayOrder
+}
+class Tender {
+    +Guid Id
+    +Guid BuyerOrgId
+    +string Title
+    +string Description
+    +TenderVisibility Visibility
+    +TenderStatus Status
+    +decimal? BudgetRangeMin
+    +decimal? BudgetRangeMax
+    +string Currency
+    +DateTime SubmissionDeadline
+    +string Attachments
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class TenderItem {
+    +Guid Id
+    +Guid TenderId
+    +Guid? ParentItemId
+    +string Title
+    +string Description
+    +TenderItemType Type
+    +int DisplayOrder
+    +string Attachments
+}
+class Workspace {
+    +Guid Id
+    +string Name
+    +WorkspaceType Type
+    +Guid OwningOrganizationId
+    +DateTime? ArchivedAt
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class WorkspaceMember {
+    +Guid WorkspaceId
+    +Guid OrganizationId
+    +WorkspaceMemberRole Role
+}
+class CollaborationSpace {
+    +Guid Id
+    +Guid WorkspaceId
+    +string Name
+    +string Description
+    +bool IsDefault
+    +DateTime? ArchivedAt
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Opportunity {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +Guid BuyerOrgId
+    +Guid SellerOrgId
+    +string Title
+    +string Description
+    +OpportunityStatus Status
+    +decimal? Value
+    +string Currency
+    +DateTime? CloseDate
+    +Guid? SourceTenderId
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Quote {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +Guid? OpportunityId
+    +Guid? TenderId
+    +int Version
+    +string Title
+    +QuoteStatus Status
+    +DateTime QuoteDate
+    +DateTime? ValidUntilDate
+    +decimal FinalAmount
+    +string Currency
+    +string ContentBody
+    +string PdfUrl
+    +DateTime CreatedAt
+}
+class Agreement {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +Guid? OpportunityId
+    +string Title
+    +AgreementType Type
+    +AgreementStatus Status
+    +string ContentBody
+    +DateTime? EffectiveDate
+    +DateTime? TerminationDate
+    +string PdfUrl
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class AgreementAcceptance {
+    +Guid Id
+    +Guid AgreementId
+    +Guid AcceptingAccountId
+    +DateTime AcceptedAt
+}
+class CollaborationSpaceMember {
+    +Guid CollaborationSpaceId
+    +Guid AccountId
+    +CollaborationSpaceRole Role
+}
+class TaskBoard {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +string Name
+    +string Description
+    +DateTime? ArchivedAt
+    +int MaxFileSizeMB
+    +string MimeTypeAllowList
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class TaskStatus {
+    +Guid Id
+    +Guid TaskBoardId
+    +string Name
+    +string Color
+    +int DisplayOrder
+}
+class Task {
+    +Guid Id
+    +Guid TaskBoardId
+    +Guid StatusId
+    +Guid? ParentTaskId
+    +string Title
+    +string Description
+    +DateTime? DueDateUtc
+    +string DueDateTz
+    +Guid CreatorAccountId
+    +int DisplayOrder
+    +byte[] Version
+    +DateTime? ArchivedAt
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class TaskAssignee {
+    +Guid TaskId
+    +Guid AccountId
+}
+class TaskWatcher {
+    +Guid TaskId
+    +Guid AccountId
+    +ChannelMemberRole Role
+    +DateTime JoinedAt
+}
+class TaskAttachment {
+    +Guid Id
+    +Guid TaskId
+    +string FileName
+    +string FileUrl
+    +string MimeType
+    +long FileSizeInBytes
+    +bool IsSafe
+    +Guid UploaderAccountId
+    +DateTime? ArchivedAt
+    +DateTime CreatedAt
+}
+class TaskComment {
+    +Guid Id
+    +Guid TaskId
+    +Guid AuthorAccountId
+    +string Content
+    +DateTime? ArchivedAt
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class TaskEventLog {
+    +Guid Id
+    +Guid TaskId
+    +Guid ActorAccountId
+    +string EventType
+    +string BeforeJson
+    +string AfterJson
+    +DateTime EventTimestamp
+}
+class CustomFieldDefinition {
+    +Guid Id
+    +Guid TaskBoardId
+    +string Name
+    +CustomFieldType FieldType
+    +string Options
+}
+class CustomFieldValue {
+    +Guid Id
+    +Guid TaskId
+    +Guid FieldDefinitionId
+    +string Value
+    +DateTime? ArchivedAt
+}
+class BoardRole {
+    +Guid Id
+    +Guid TaskBoardId
+    +string Name
+    +bool IsDefault
+}
+class BoardRolePermission {
+    +Guid BoardRoleId
+    +string PermissionSlug
+}
+class BoardMemberRole {
+    +Guid TaskBoardId
+    +Guid AccountId
+    +Guid BoardRoleId
+}
+class CollaborativeDoc {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +string Title
+    +string Icon
+    +string CoverImageUrl
+    +string Content
+    +Guid CreatorAccountId
+    +Guid? EditingLockAccountId
+    +DateTime? LockExpiresAt
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Whiteboard {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +string Name
+    +Guid CreatorAccountId
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class WhiteboardObject {
+    +Guid Id
+    +Guid WhiteboardId
+    +WhiteboardObjectType Type
+    +double PositionX
+    +double PositionY
+    +double Width
+    +double Height
+    +double Rotation
+    +string Properties
+}
+class RepositoryItem {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +Guid? ParentId
+    +string Name
+    +RepositoryItemType Type
+    +Guid CreatorAccountId
+    +string FileUrl
+    +string FileType
+    +long FileSize
+    +string NoteContent
+    +DateTime CreatedAt
+    +DateTime UpdatedAt
+}
+class Dispute {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +Guid DisputableId
+    +string DisputableType
+    +Guid ClaimantOrgId
+    +Guid RespondentOrgId
+    +string Title
+    +string Reason
+    +string DesiredOutcome
+    +DisputeStatus Status
+    +DateTime? ResolvedAt
+    +DateTime CreatedAt
+}
+class ChatChannel {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +string SendbirdChannelUrl
+    +string Name
+    +bool IsPrivate
+    +DateTime CreatedAt
+}
+class DirectMessageThread {
+    +Guid Id
+    +Guid CollaborationSpaceId
+    +string SendbirdChannelUrl
+}
+class ChatChannelMember {
+    +Guid ChatChannelId
+    +Guid AccountId
+    +ChannelMemberRole Role
+    +DateTime JoinedAt
+}
+class DirectMessageParticipant {
+    +Guid DirectMessageThreadId
+    +Guid AccountId
+}
+class ChatMessage {
+    +Guid Id
+    +long SendbirdMessageId
+    +string ChannelUrl
+    +Guid AuthorAccountId
+    +string Content
+    +ChatMessageType Type
+    +string FileDetails
+    +Guid? ParentMessageId
+    +DateTime SentAt
+    +DateTime? UpdatedAt
+    +bool IsDeleted
+}
+class ChatMessageReaction {
+    +Guid Id
+    +Guid ChatMessageId
+    +Guid ReactorAccountId
+    +string ReactionKey
+}
+class ReadReceipt {
+    +Guid Id
+    +Guid AccountId
+    +string ChannelUrl
+    +long LastReadMessageId
+    +DateTime UpdatedAt
+}
+
+' Relacije
+TaskColumn "many" --> "1" TaskBoard : TaskBoard
+TaskColumn "1" o--> "many" Task : Tasks
+Organization "1" o-- "1..*" Account : contains
+User "1" o-- "1..*" Account : has
+Organization "1" o-- "0..*" Location : includes
+Organization "1" o-- "0..*" Team : includes
+Team "*" o-- "0..1" Location : optional location
+Account "1" o-- "0..*" TeamMembership : members
+Team "1" o-- "0..*" TeamMembership : has
+Account --> User
+Account --> Organization
+Location --> Organization
+Team --> Organization
+Team --> Location
+TeamMembership --> Account
+TeamMembership --> Team
+Organization "1" o-- "0..*" Role : has
+Role --> Organization
+Role "1" o-- "0..*" RolePermission : includes
+RolePermission --> Role
+Role "1" o-- "0..*" AccountRole : assigns
+AccountRole --> Role
+Account "1" o-- "0..*" AccountRole : holds
+AccountRole --> Account
+Role "1" o-- "0..*" PermissionOverwrite : overwrites
+PermissionOverwrite --> Role
+Organization "1" o-- "0..*" Post : contains
+Post --> Organization
+Account "1" o-- "0..*" Post : authors
+Post --> Account : AuthorAccount
+Organization "1" o-- "0..*" Contact : requester
+Organization "1" o-- "0..*" Contact : recipient
+Contact --> Organization : RequesterOrg
+Contact --> Organization : RecipientOrg
+Organization "1" o-- "0..*" PortfolioItem : items
+PortfolioItem --> Organization
+PortfolioItem "*" --> "0..1" Organization : client
+PortfolioItem --> Organization : ClientOrg
+Organization "1" o-- "0..*" Review : reviewer
+Organization "1" o-- "0..*" Review : provider
+Review --> Organization : ReviewerOrg
+Review --> Organization : ProviderOrg
+Organization "1" o-- "0..*" Reference : requester
+Organization "1" o-- "0..*" Reference : provider
+Reference --> Organization : RequesterOrg
+Reference --> Organization : ProviderOrg
+Organization "1" o-- "0..*" Service : provides
+Service --> Organization
+Service "1" o-- "0..*" ServiceOrder : orders
+ServiceOrder --> Service : SourceService
+Organization "1" o-- "0..*" ServiceOrder : buyer
+Organization "1" o-- "0..*" ServiceOrder : provider
+ServiceOrder --> Organization : BuyerOrg
+ServiceOrder --> Organization : ProviderOrg
+ServiceOrder --> CollaborationSpace
+Organization "1" o-- "0..*" Product : provides
+Product --> Organization
+Organization "1" o-- "0..*" Catalogue : contains
+Catalogue --> Organization
+Catalogue "1" o-- "0..*" CatalogueItem : items
+CatalogueItem --> Catalogue
+Organization "1" o-- "0..*" Tender : buys
+Tender --> Organization : BuyerOrg
+Tender "1" o-- "0..*" TenderItem : items
+TenderItem --> Tender
+TenderItem "*" --> "0..1" TenderItem : parent-child
+Organization "1" o-- "0..*" Workspace : owns
+Workspace --> Organization : OwningOrganization
+Workspace "1" o-- "0..*" WorkspaceMember : membership
+WorkspaceMember --> Workspace
+WorkspaceMember --> Organization
+Workspace "1" o-- "0..*" CollaborationSpace : contains
+CollaborationSpace --> Workspace
+CollaborationSpace "1" o-- "0..*" Opportunity : contains
+Opportunity --> CollaborationSpace
+Organization "1" o-- "0..*" Opportunity : buyer
+Organization "1" o-- "0..*" Opportunity : seller
+Opportunity --> Organization : BuyerOrg
+Opportunity --> Organization : SellerOrg
+Opportunity "*" --> "0..1" Tender : SourceTender
+Opportunity --> Tender : SourceTender
+CollaborationSpace "1" o-- "0..*" Quote : contains
+Quote --> CollaborationSpace
+Opportunity "0..1" o-- "0..*" Quote : relates
+Quote --> Opportunity
+Tender "0..1" o-- "0..*" Quote : relates
+Quote --> Tender
+CollaborationSpace "1" o-- "0..*" Agreement : contains
+Agreement --> CollaborationSpace
+Opportunity "0..1" o-- "0..*" Agreement : relates
+Agreement --> Opportunity
+Agreement "1" o-- "0..*" AgreementAcceptance : has
+AgreementAcceptance --> Agreement
+Account "1" o-- "0..*" AgreementAcceptance : accepted
+AgreementAcceptance --> Account
+CollaborationSpace "1" o-- "0..*" CollaborationSpaceMember : membership
+CollaborationSpaceMember --> CollaborationSpace
+Account "1" o-- "0..*" CollaborationSpaceMember : member
+CollaborationSpaceMember --> Account
+CollaborationSpace "1" o-- "0..*" TaskBoard : contains
+TaskBoard --> CollaborationSpace
+TaskBoard "1" o-- "0..*" TaskStatus : statuses
+TaskStatus --> TaskBoard
+TaskStatus "1" o-- "0..*" Task : tasks
+Task --> TaskStatus
+TaskBoard "1" o-- "0..*" Task : tasks
+Task --> TaskBoard
+Task "*" --> "0..1" Task : parent-child
+Task --> Task : ParentTask
+Task "1" o-- "0..*" TaskAssignee : assigned
+TaskAssignee --> Task
+Account "1" o-- "0..*" TaskAssignee : assignee
+TaskAssignee --> Account
+Task "1" o-- "0..*" TaskWatcher : watched
+TaskWatcher --> Task
+Account "1" o-- "0..*" TaskWatcher : watcher
+TaskWatcher --> Account
+Task "1" o-- "0..*" TaskAttachment : attachments
+TaskAttachment --> Task
+Account "1" o-- "0..*" TaskAttachment : uploader
+TaskAttachment --> Account
+Task "1" o-- "0..*" TaskComment : comments
+TaskComment --> Task
+Account "1" o-- "0..*" TaskComment : author
+TaskComment --> Account
+Task "1" o-- "0..*" TaskEventLog : events
+TaskEventLog --> Task
+Account "1" o-- "0..*" TaskEventLog : actor
+TaskEventLog --> Account
+TaskBoard "1" o-- "0..*" CustomFieldDefinition : fields
+CustomFieldDefinition --> TaskBoard
+Task "1" o-- "0..*" CustomFieldValue : values
+CustomFieldValue --> Task
+CustomFieldDefinition "1" o-- "0..*" CustomFieldValue : definition
+CustomFieldValue --> CustomFieldDefinition
+TaskBoard "1" o-- "0..*" BoardRole : roles
+BoardRole --> TaskBoard
+BoardRole "1" o-- "0..*" BoardRolePermission : permissions
+BoardRolePermission --> BoardRole
+TaskBoard "1" o-- "0..*" BoardMemberRole : boardMembers
+BoardMemberRole --> TaskBoard
+Account "1" o-- "0..*" BoardMemberRole : member
+BoardMemberRole --> Account
+BoardRole "1" o-- "0..*" BoardMemberRole : assignedRole
+BoardMemberRole --> BoardRole
+CollaborationSpace "1" o-- "0..*" CollaborativeDoc : contains
+CollaborativeDoc --> CollaborationSpace
+Account "1" o-- "0..*" CollaborativeDoc : creator
+CollaborativeDoc --> Account : CreatorAccount
+CollaborativeDoc --> Account : EditingLockAccount
+CollaborationSpace "1" o-- "0..*" Whiteboard : contains
+Whiteboard --> CollaborationSpace
+Account "1" o-- "0..*" Whiteboard : creator
+Whiteboard --> Account : CreatorAccount
+Whiteboard "1" o-- "0..*" WhiteboardObject : contains
+WhiteboardObject --> Whiteboard
+CollaborationSpace "1" o-- "0..*" RepositoryItem : contains
+RepositoryItem --> CollaborationSpace
+RepositoryItem "*" --> "0..1" RepositoryItem : parent-child
+RepositoryItem --> RepositoryItem : Parent
+Account "1" o-- "0..*" RepositoryItem : creator
+RepositoryItem --> Account : CreatorAccount
+CollaborationSpace "1" o-- "0..*" Dispute : contains
+Dispute --> CollaborationSpace
+Organization "1" o-- "0..*" Dispute : claimant
+Organization "1" o-- "0..*" Dispute : respondent
+Dispute --> Organization : ClaimantOrg
+Dispute --> Organization : RespondentOrg
+CollaborationSpace "1" o-- "0..*" ChatChannel : contains
+ChatChannel --> CollaborationSpace
+ChatChannel "1" o-- "0..*" ChatChannelMember : members
+ChatChannelMember --> ChatChannel
+Account "1" o-- "0..*" ChatChannelMember : member
+ChatChannelMember --> Account
+CollaborationSpace "1" o-- "0..*" DirectMessageThread : contains
+DirectMessageThread --> CollaborationSpace
+DirectMessageThread "1" o-- "0..*" DirectMessageParticipant : participants
+DirectMessageParticipant --> DirectMessageThread
+Account "1" o-- "0..*" DirectMessageParticipant : participant
+DirectMessageParticipant --> Account
+ChatMessage "*" --> "0..1" ChatMessage : replies
+ChatMessage --> ChatMessage : parent
+Account "1" o-- "0..*" ChatMessage : author
+ChatMessage --> Account : AuthorAccount
+ChatMessage "1" o-- "0..*" ChatMessageReaction : reactions
+ChatMessageReaction --> ChatMessage
+Account "1" o-- "0..*" ChatMessageReaction : reactor
+ChatMessageReaction --> Account
+Account "1" o-- "0..*" ReadReceipt : owns
+ReadReceipt --> Account
+@enduml
