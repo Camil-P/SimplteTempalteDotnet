@@ -9,21 +9,21 @@ services:
     ports:
       - 5248:5248 # HTTP port for your API
       - 65005:65005 # HTTPS port for your API (if you set up SSL later)
-    depends_on:
-      - tenderrdb # Ensures the database starts before your API (optional, but good practice)
+    # depends_on:
+    #   - tenderrdb # Ensures the database starts before your API (optional, but good practice)
 
-  tenderrdb:
-    image: postgres:17 # Or your preferred PostgreSQL version
-    container_name: tenderr-postgres-db
-    restart: always
-    environment:
-      POSTGRES_USER: yourusername # Replace with your desired username
-      POSTGRES_PASSWORD: yourstrongpassword # Replace with your desired password
-      POSTGRES_DB: tenderr_dev # Replace with your desired database name
-    ports:
-      - "5432:5432" # Exposes PostgreSQL on the host's port 5432
-    volumes:
-      - tenderr_postgres_data:/var/lib/postgresql/data # Persists database data
+#   tenderrdb:
+#     image: postgres:17 # Or your preferred PostgreSQL version
+#     container_name: tenderr-postgres-db
+#     restart: always
+#     environment:
+#       POSTGRES_USER: yourusername # Replace with your desired username
+#       POSTGRES_PASSWORD: yourstrongpassword # Replace with your desired password
+#       POSTGRES_DB: tenderr_dev # Replace with your desired database name
+#     ports:
+#       - "5432:5432" # Exposes PostgreSQL on the host's port 5432
+#     volumes:
+#       - tenderr_postgres_data:/var/lib/postgresql/data # Persists database data
 
-volumes:
-  tenderr_postgres_data: # Defines the named volume for data persistence
+# volumes:
+#   tenderr_postgres_data: # Defines the named volume for data persistence
