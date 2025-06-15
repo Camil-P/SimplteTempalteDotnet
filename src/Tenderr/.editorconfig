@@ -65,8 +65,8 @@ dotnet_code_quality_unused_parameters = all:error
 csharp_style_namespace_declarations=file_scoped:error
 
 # var preferences
-csharp_style_var_elsewhere = false:error
-csharp_style_var_for_built_in_types = false:error
+csharp_style_var_elsewhere = true:error
+csharp_style_var_for_built_in_types = true:error
 csharp_style_var_when_type_is_apparent = true:error
 
 # Expression-bodied members
@@ -275,6 +275,9 @@ dotnet_diagnostic.CA2326.severity = none
 
 # CA2327: Do not use insecure JsonSerializerSettings
 dotnet_diagnostic.CA2327.severity = none
+
+# CS1591: Missing XML comment for publicly visible type or member
+dotnet_diagnostic.CS1591.severity = none
 
 # Visual Studio.Analyzers
 

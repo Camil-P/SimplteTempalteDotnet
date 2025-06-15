@@ -1,6 +1,4 @@
 // We need to reference the Domain layer to use Class1
-using Tenderr.Domain;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -48,7 +46,7 @@ app.MapGet("/testdomain", () =>
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+internal record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }

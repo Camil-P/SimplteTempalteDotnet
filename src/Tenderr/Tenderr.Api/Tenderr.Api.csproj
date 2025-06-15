@@ -2,7 +2,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
-    <ProjectReference Include="..\Tenderr.Application\Tenderr.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Tenderr.Contracts/Tenderr.Contracts.csproj" />
+    <ProjectReference Include="../Tenderr.Application/Tenderr.Application.csproj" />
+    <ProjectReference Include="../Tenderr.Infrastructure/Tenderr.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
