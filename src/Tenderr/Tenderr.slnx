@@ -5,4 +5,9 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="Tenderr.Api/Tenderr.Api.csproj" />
+  <Project Path="Tenderr.Application/Tenderr.Application.csproj" />
+  <Project Path="Tenderr.Contracts/Tenderr.Contracts.csproj" />
+  <Project Path="Tenderr.Domain/Tenderr.Domain.csproj" />
+  <Project Path="Tenderr.Infrastructure/Tenderr.Infrastructure.csproj" />
+  <Project Path="Tenderr.Persistance/Tenderr.Persistance.csproj" />
 </Solution>
