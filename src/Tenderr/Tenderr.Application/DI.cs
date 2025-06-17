@@ -1,13 +1,18 @@
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Tenderr.Application.UserManagement.RegisterUser;
 
 namespace Tenderr.Application;
 
 public static class DI
 {
-    public static IServiceCollection AddApplicationServices(this IServiceCollection services) =>
-        // Register your application services here
-        // Example:
-        // services.AddScoped<IYourService, YourService>();
+    public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+    {
+        services.AddValidatorsFromAssembly(typeof(RegisterUserCommandValidator).Assembly);
+        
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(DI).Assembly));
 
-        services;
+        return services;
+    }
+
 }

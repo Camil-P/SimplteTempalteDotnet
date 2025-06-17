@@ -2,6 +2,12 @@
 
   <ItemGroup>
     <ProjectReference Include="../Tenderr.Application/Tenderr.Application.csproj" />
+    <ProjectReference Include="../Tenderr.Domain/Tenderr.Domain.csproj" />
   </ItemGroup>
   
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+  </ItemGroup>
 </Project>
