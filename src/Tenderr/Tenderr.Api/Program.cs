@@ -1,11 +1,4 @@
-// We need to reference the Domain layer to use Class1
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-// No custom services needed for this simple test
 
 var app = builder.Build();
 

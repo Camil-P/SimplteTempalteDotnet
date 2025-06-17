@@ -1,6 +1,0 @@
-@Tenderr.Api_HostAddress = http://localhost:5248
-
-GET {{Tenderr.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
